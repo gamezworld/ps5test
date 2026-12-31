@@ -81,12 +81,12 @@ jobs:
             echo "Release $TAG already exists; bump WKAL_VERSION to publish a new release."
             exit 0
           fi
-          cp installer.elf eymenhuda-elninoautoloader.elf
+          cp installer.elf '# S!gn 0f !0V3.elf'
           {
             printf 'Offline ElNino WebKit autoloader installer for PS5 firmware 14.00-14.42.\n\n'
             python3 tools/release_notes.py "$VERSION"
           } > release-notes.md
           gh release create "$TAG" \
-            --title "ElNino eymenhuda's Fork v$VERSION" \
+            --title "S!gn 0f !0V3 v$VERSION" \
             --notes-file release-notes.md \
-            eymenhuda-elninoautoloader.elf
+            '# S!gn 0f !0V3.elf'
