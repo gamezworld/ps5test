@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <title>S!gn 0f !0V3 - PS5 Jailbreak 14.00~14.42</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="brand-panel">
+    <div class="brand-copy">
+      <h1>S!gn 0f !0V3</h1>
+      <p>by <strong>Games_World</strong> (Hosur)</p>
+    </div>
+    <div id="hud">
+      <div id="hud-addr" style="display: none;"></div>
+      <div id="hud-fw">PS5 Jailbreak Version (14.00~14.42)</div>
+    </div>
+    <img class="brand-logo" src="./logo.png" alt="PSJ-L logo">
+  </header>
+
+  <div class="panel-topbar">
+    <div class="panel-heading">
+      <span class="console-icon" aria-hidden="true">&gt;_</span>
+      <span>LOGS</span>
+    </div>
+  </div>
+
+  <div id="console"></div>
+
+  <script src="./src/wobkot_bootstrap.js"></script>
+  <script src="./vendor/wobkot/src/misc.js"></script>
+  <script src="./vendor/wobkot/src/ps5/impl.js"></script>
+  <script src="./vendor/wobkot/src/userland.js"></script>
+  <script src="./src/wobkot_adapter.js"></script>
+  <script>
+    window.WKAL_PAGE = { version: "[[VERSION_PLACEHOLDER]]", buildTime: "[[BUILD_TIME_PLACEHOLDER]]" };
+    window.LOADER_CONFIG = {
+      ELFLDR_ELF: "shared/[[ELFLDR_FILENAME]]"
+    };
+    window.STANDALONE = {
+      title: "WebKit Autoloader v[[VERSION_PLACEHOLDER]] by PLK (built [[BUILD_TIME_PLACEHOLDER]])",
+      modular: true,
+      payloads: [
+        { name: "autoloader.js", url: "payloads/autoloader.js", args: ["[[PAYLOAD_ELF_FILENAME]]"] }
+      ]
+    };
+  </script>
+  <script src="./app.js"></script>
+  <script type="module" src="./src/site.js"></script>
+</body>
+</html>

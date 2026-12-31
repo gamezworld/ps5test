@@ -1,0 +1,11 @@
+{
+    "titleId": "ELNA00001",
+    "applicationCategoryType": 65536,
+    "deeplinkUri": "http://127.0.0.1:18183/app/index.html",
+    "localizedParameters": {
+        "defaultLanguage": "en-US",
+        "en-US": {
+            "titleName": "PS5 Offline Jailbreak (14.00~14.42) by Games_World v[[VERSION_PLACEHOLDER]]"
+        }
+    }
+}

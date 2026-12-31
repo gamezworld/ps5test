@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09101d">
+  <title>S!gn 0f !0V3 v[[VERSION_PLACEHOLDER]] (built [[BUILD_TIME_PLACEHOLDER]])</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    html {
+      min-height: 100%;
+      background: #080d19;
+      font-size: clamp(11px, 0.98vw, 16px);
+    }
+
+    body {
+      min-width: 0;
+      min-height: 100vh;
+      margin: 0;
+      padding: 1.8rem 1rem;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(12, 87, 107, 0.25), transparent 42%),
+        radial-gradient(ellipse at 100% 10%, rgba(113, 41, 98, 0.2), transparent 38%),
+        linear-gradient(145deg, #07111f 0%, #080d19 56%, #0c0b18 100%);
+      color: #eaf3fb;
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      z-index: 1;
+      inset: 0 0 auto;
+      height: 0.3rem;
+      background: linear-gradient(90deg, #14c9d8, #64d9e8 48%, #ee4b8e);
+    }
+
+    .page {
+      width: min(92vw, 60rem);
+      margin: 0 auto;
+    }
+
+    .brand {
+      position: relative;
+      min-height: 5.8rem;
+      margin-bottom: 1.4rem;
+      padding: 0.8rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: rgba(10, 18, 33, 0.94);
+      border: 1px solid #1b3046;
+      border-radius: 1.1rem;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.24);
+    }
+
+    .brand-copy { min-width: 0; }
+
+    h1 {
+      margin: 0;
+      color: #eef7ff;
+      background: linear-gradient(100deg, #f1f8ff 12%, #74e6f0 64%, #f37da9 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-family: "Arial Black", "Segoe UI", Arial, sans-serif;
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      font-weight: 900;
+      letter-spacing: -0.055em;
+      line-height: 1.05;
+    }
+
+    .brand-copy p {
+      margin: 0.35rem 0 0;
+      color: #a4b5c7;
+      font-size: 0.78rem;
+    }
+
+    .brand-copy strong { color: #7ce4f0; }
+
+    .version-pill {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 0.48rem 0.75rem;
+      color: #82e8f1;
+      background: rgba(13, 35, 51, 0.86);
+      border: 1px solid #245369;
+      border-radius: 999px;
+      font-size: 0.65rem;
+      font-weight: 750;
+      white-space: nowrap;
+    }
+
+    .brand-logo {
+      width: 4rem;
+      height: 4rem;
+      flex: 0 0 4rem;
+      object-fit: contain;
+      border-radius: 0.7rem;
+      box-shadow: 0 0 22px rgba(49, 205, 225, 0.15);
+    }
+
+    .status-card {
+      min-height: 12rem;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(10, 28, 44, 0.98), rgba(11, 13, 28, 0.98));
+      border: 1px solid #203a52;
+      border-radius: 1.1rem;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.3);
+    }
+
+    .status-panel {
+      flex: 1;
+      min-height: 9rem;
+      padding: 1.2rem;
+      display: flex;
+      align-items: center;
+      color: #dce8f2;
+      background: rgba(5, 11, 21, 0.32);
+    }
+
+    .console-icon {
+      width: 2rem;
+      height: 2rem;
+      flex: 0 0 2rem;
+      display: grid;
+      place-items: center;
+      color: #8deafa;
+      background: linear-gradient(145deg, #1d5368, #14283e);
+      border: 1px solid #347288;
+      border-radius: 0.5rem;
+      font-family: Consolas, monospace;
+    }
+
+    .console-header,
+    .console-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex: none;
+    }
+
+    .console-header {
+      min-height: 3.1rem;
+      padding: 0 1.2rem;
+      background: rgba(18, 34, 54, 0.96);
+      border-bottom: 1px solid #203a52;
+    }
+
+    .console-heading {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    h2 {
+      margin: 0;
+      color: #e2edf7;
+      font-size: 0.82rem;
+      font-weight: 750;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .console-footer {
+      min-height: 2rem;
+      padding: 0 1.2rem;
+      color: #8fa4b8;
+      background: rgba(8, 16, 29, 0.96);
+      border-top: 1px solid #203a52;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    #status {
+      margin: 0;
+      overflow-wrap: anywhere;
+      font-size: 1rem;
+      font-weight: 650;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 1.2rem 0.5rem; }
+      .page { width: min(100%, 60rem); }
+      .brand {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 3.3rem;
+        grid-template-areas: "copy logo" "badge badge";
+        padding: 0.8rem;
+      }
+      .brand-copy { grid-area: copy; }
+      .brand-logo { grid-area: logo; width: 3.3rem; height: 3.3rem; }
+      .version-pill {
+        position: static;
+        grid-area: badge;
+        justify-self: center;
+        transform: none;
+        max-width: 100%;
+        white-space: normal;
+        text-align: center;
+      }
+      h1 { font-size: clamp(1.35rem, 6.2vw, 2rem); }
+      .status-card { min-height: 10rem; }
+      .console-header { padding: 0 0.8rem; }
+      .console-footer { padding: 0 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="brand">
+      <div class="brand-copy">
+        <h1>S!gn 0f !0V3</h1>
+        <p>by <strong>Games_World</strong> (Hosur)</p>
+      </div>
+      <span class="version-pill">PS5 Jailbreak Version (14.00~14.42)</span>
+      <img class="brand-logo" src="../elnino/project-logo.png" alt="PSJ-L logo">
+    </header>
+    <section class="status-card" aria-label="Homescreen">
+      <header class="console-header">
+        <div class="console-heading">
+          <span class="console-icon" aria-hidden="true">&gt;_</span>
+          <h2>Home</h2>
+        </div>
+      </header>
+      <div class="status-panel" aria-live="polite">
+        <p id="status">Loading...</p>
+      </div>
+      <footer class="console-footer"><span>HOME</span><span>S!gn 0f !0V3</span></footer>
+    </section>
+  </main>
+<script>
+(function () {
+  var version = '[[VERSION_PLACEHOLDER]]';
+  var base = '/app/[[APP_DIR_PLACEHOLDER]]/';
+
+  var match = /PlayStation 5\/(\d+\.\d+)/.exec(navigator.userAgent);
+  var params = typeof location !== 'undefined' && location.search ? new URLSearchParams(location.search) : null;
+  var fwArg = params ? params.get('fw') : null;
+  if (!match && fwArg) {
+    match = ['PlayStation 5/' + fwArg, fwArg];
+  }
+  var fw = match ? parseFloat(match[1]) : 0;
+
+  if (match && (fw < 14.00 || fw > 14.42)) {
+    document.getElementById('status').textContent = 'Unsupported firmware ' + match[1] + '.';
+    return;
+  }
+
+  fetch(base + '__complete__').then(function (r) { return r.text(); }).then(function (marker) {
+    if (marker.trim() !== version) throw new Error('Cache incomplete');
+    var target = base + 'index.html';
+    if (fwArg) target += '?fw=' + encodeURIComponent(fwArg);
+    location.replace(target);
+  }).catch(function () {
+    document.getElementById('status').textContent = 'Cache incomplete. Run the installer again.';
+  });
+})();
+</script>
+</body>
+</html>
